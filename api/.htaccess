@@ -1,0 +1,17 @@
+# /api/.htaccess — Protección de la API
+
+# Denegar acceso directo a db.php y helpers.php
+<FilesMatch "^(db|helpers)\.php$">
+    Require all denied
+</FilesMatch>
+
+# Solo permitir POST/GET/OPTIONS
+<LimitExcept GET POST OPTIONS>
+    Require all denied
+</LimitExcept>
+
+# Headers de seguridad para la API
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always unset X-Powered-By
+</IfModule>
